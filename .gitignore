@@ -7,11 +7,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+<<<<<<< HEAD
 # Dependency directories
 node_modules
 jspm_packages
 
 # Build outputs
+=======
+node_modules
+>>>>>>> da04f255df984396450b993642217d34799589a4
 dist
 dist-ssr
 *.local

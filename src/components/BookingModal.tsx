@@ -168,10 +168,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
         e.preventDefault();
         onClose();
       }}
-      className="bg-white rounded-3xl p-0 shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100"
+      className="bg-white rounded-3xl p-0 shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 max-h-[90vh] h-fit"
     >
       {/* Modal Wrapper */}
-      <div className="relative bg-white flex flex-col h-full max-h-[90vh]">
+      <div className="relative bg-white flex flex-col max-h-[90vh] w-full">
         
         {/* Header */}
         <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">

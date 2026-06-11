@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               <span className=" text-l uppercase tracking-widest text-slate-400 font-semibold leading-none">
                 Laundry Service
               </span>
-              <span className=" text-xl uppercase tracking-widest text-slate-400 font-semibold leading-none">
+              <span className=" text-l uppercase tracking-widest text-slate-400 font-semibold leading-none pl-1">
                 SINCE 1955
               </span>
               </p>

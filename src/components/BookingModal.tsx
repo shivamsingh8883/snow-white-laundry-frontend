@@ -120,7 +120,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
   };
 
   // Submit order
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!name.trim() || !phone.trim() || !address.trim()) {
@@ -128,10 +128,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
       return;
     }
 
-    const newOrderId = `SWL-${Math.floor(100000 + Math.random() * 900000)}`;
-
-    const newOrder: Order = {
-      id: newOrderId,
+    const orderPayload = {
       name,
       phone,
       address,
@@ -140,13 +137,48 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
       clothesCount,
       timeSlot,
       date,
-      pricing,
-      status: 'Order Placed',
-      createdAt: new Date().toISOString()
+      pricing
     };
 
+    let newOrder: Order;
+
+    try {
+      const response = await fetch('http://localhost:3000/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(orderPayload)
+      });
+
+      if (!response.ok) {
+        throw new Error('API server returned error');
+      }
+
+      newOrder = await response.json() as Order;
+      console.log('[BookingModal] Order created on backend & WhatsApp dispatched:', newOrder);
+    } catch (err) {
+      console.warn('[BookingModal] Backend offline. Falling back to local storage creation.', err);
+      // Fallback local storage creation
+      const newOrderId = `SWL-${Math.floor(100000 + Math.random() * 900000)}`;
+      newOrder = {
+        id: newOrderId,
+        name,
+        phone,
+        address,
+        locality,
+        distance,
+        clothesCount,
+        timeSlot,
+        date,
+        pricing,
+        status: 'Order Placed',
+        createdAt: new Date().toISOString()
+      };
+    }
+
     onAddOrder(newOrder);
-    setPlacedOrderId(newOrderId);
+    setPlacedOrderId(newOrder.id);
     setIsSuccess(true);
   };
 
@@ -340,7 +372,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
                     <select
                       value={locality}
                       onChange={(e) => setLocality(e.target.value)}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-diamond-500 focus:bg-white text-slate-800"
+                      className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-diamond-500 focus:bg-white text-slate-800"
                     >
                       {LOCALITIES.map((loc) => (
                         <option key={loc} value={loc}>
